@@ -1,3 +1,18 @@
+## OneStep iOS SDK 2.4.13
+###### Release Date: 2026-11-30
+
+### ⚠️ Breaking Changes
+* **`logout` takes a choice for recordings not yet uploaded**: `logout(uploadPending: Bool)` is replaced by `logout(pendingUploads: OSTPendingUploads = .upload)`. `.upload` uploads them first (the default, as before), `.discard` deletes them without uploading ("log out anyway"), and `.keep` keeps them for the next sign-in. Migration: `logout(uploadPending: false)` → `logout(pendingUploads: .discard)`. `logout()` with no argument is unchanged.
+
+### ✨ Features
+* **Keep recordings that have not uploaded when the session ends**: `logout(pendingUploads: .keep)` signs out as usual but keeps every in-app recording still waiting to upload, so a clinician logged out by an expired session does not lose a walk. Only recordings that already uploaded are deleted. Nothing uploads until the host identifies a user again. Kept recordings belong to the clinician who saved them (`setIdentity(.clinician(id:))`): they upload when that clinician signs in again, and another clinician's session neither uploads nor counts them.
+* **Delete recordings that have not uploaded**: `OneStep.deletePendingUploads()` deletes every in-app recording still waiting to upload, with no network call, and returns how many it deleted. Call it before a different user signs in when kept recordings must not upload under that user.
+* **`pendingUploadCount()` counts only the signed-in clinician's recordings** (and recordings with no owner).
+* **Record before the session exists**: `setPatient(authPatientUuid:sessionPending:userAttributes:)` with `sessionPending: true` lets a host bind a patient and record before sign-in. The SDK sends no request until the host calls `sessionIsPresent()`, then uploads the saved recording as usual. Without the new option nothing changes.
+* Also published as `2.4.13-core`, the HealthKit-free build (zero HealthKit API references, for hosts with no HealthKit feature — App Review guideline 2.5.1). The `-core` package does not include the `OneStepPrivateDataTransfer` product.
+
+---
+
 ## OneStep iOS SDK 2.4.12
 ###### Release Date: 2026-11-25
 
