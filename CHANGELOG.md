@@ -1,3 +1,15 @@
+## OneStep iOS SDK 2.4.14
+###### Release Date: 2026-12-02
+
+### ✨ Features
+* **Upload recordings another clinician kept**: `OneStep.uploadPendingUploads()` uploads now the in-app recordings waiting to upload, including those a previous clinician kept with `logout(pendingUploads: .keep)`, each for the patient it was recorded for, and returns how many still wait. It is the alternative to `deletePendingUploads()` when the signed-in clinician may send what was kept (for example, a clinician of the same organization). The recordings become the signed-in clinician's first, so one that fails to upload retries at their next sync.
+
+### 🐛 Bug Fixes & Reliability
+* **A walk still recording during `logout(pendingUploads: .keep)` stays with its clinician**: it was saved with no owner and could upload under the next clinician who signed in. It now belongs to the clinician signed in when the recording started.
+* Also published as `2.4.14-core`, the HealthKit-free build.
+
+---
+
 ## OneStep iOS SDK 2.4.13
 ###### Release Date: 2026-11-30
 
