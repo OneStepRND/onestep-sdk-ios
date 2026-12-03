@@ -1,3 +1,12 @@
+## OneStep iOS SDK 2.4.15
+###### Release Date: 2026-12-03
+
+### 🐛 Bug Fixes & Reliability
+* **An in-app recording uploads once**: when several uploads ran at the same time (a sync, a retry, returning to the foreground, `analyze()`), one recording could be sent more than once. A recording is now sent by one upload at a time; if that upload fails, the next one retries it.
+* Also published as `2.4.15-core`, the HealthKit-free build.
+
+---
+
 ## OneStep iOS SDK 2.4.14
 ###### Release Date: 2026-12-02
 
