@@ -7,18 +7,12 @@ let package = Package(
     name: "OneStepSDK",
     products: [
         .library(name: "OneStepSDK", targets: ["OneStepSDK"]),
-        .library(name: "OneStepPrivateDataTransfer", targets: ["OneStepPrivateDataTransfer"]),
     ],
     targets: [
         .binaryTarget(
             name: "OneStepSDK",
-            url: "https://github.com/OneStepRND/onestep-sdk-ios/releases/download/2.4.14/OneStepSDK.xcframework.zip",
-            checksum: "5d0ef5c683671b10977545021d3f6acbdf92d59c26b5316efed4fe88d003bca7"
-        ),
-        .binaryTarget(
-            name: "OneStepPrivateDataTransfer",
-            url: "https://github.com/OneStepRND/onestep-sdk-ios/releases/download/2.4.14/OneStepPrivateDataTransfer.xcframework.zip",
-            checksum: "290fe25174bc818397cb4bf919157481aad6c4c13e08b48c71b32fb10fc51323"
+            url: "https://github.com/OneStepRND/onestep-sdk-ios/releases/download/2.4.15-core/OneStepSDK.xcframework.zip",
+            checksum: "12c2e9297faf552c46341e63e8cf103434898b1b9f9cd8a3cd2cf77cd9e56f97"
         ),
     ]
 )
