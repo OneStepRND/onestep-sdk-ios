@@ -1,3 +1,11 @@
+## OneStep iOS SDK 2.4.17
+###### Release Date: 2026-12-07
+
+### 🐛 Bug Fixes & Reliability
+* **Location permission changes reach the server right away**: when the patient changes the app's location permission (for example, turns on "Always"), the SDK now reports the new permission state immediately instead of at the next app open.
+
+---
+
 ## OneStep iOS SDK 2.4.16
 ###### Release Date: 2026-12-06
 
