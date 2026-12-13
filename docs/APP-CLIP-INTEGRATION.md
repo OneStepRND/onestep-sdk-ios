@@ -2,7 +2,7 @@
 
 This guide covers an App Clip that uses `OneStepSDK` directly, without OneStep UIKit, to record a timed walk and analyze it.
 
-A working sample that builds in CI is in the samples repository: [AppClipSample](https://github.com/OneStepRND/onestep-sdk-ios-samples/tree/main/AppClipSample).
+A working sample, with unit tests, is in the samples repository: [AppClipSample](https://github.com/OneStepRND/onestep-sdk-ios-samples/tree/main/AppClipSample).
 
 Version numbers below are the first SDK release with the behavior described. Use 2.4.5 or later.
 
