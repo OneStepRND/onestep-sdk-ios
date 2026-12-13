@@ -99,6 +99,7 @@ You will need an **API key** from OneStep. Contact your OneStep account manager 
 - [OneStep UIKit pre-built UI/UX components](https://github.com/OneStepRND/onestep-sdk-ios-samples/tree/main/OneStepUIKitExample)
 - [Background Monitoring](https://github.com/OneStepRND/onestep-sdk-ios-samples/tree/main/BackgroundSampleApp)
 - [Build your own recording flow & Motion Insights](https://github.com/OneStepRND/onestep-sdk-ios-samples/tree/main/OneStepSDK_SampleApp)
+- [Record in an App Clip](https://github.com/OneStepRND/onestep-sdk-ios-samples/tree/main/AppClipSample) — see the [App Clip integration guide](docs/APP-CLIP-INTEGRATION.md)
 
 ### 2. Initialize the SDK
 
