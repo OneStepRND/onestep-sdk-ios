@@ -1,3 +1,21 @@
+## OneStep iOS SDK 2.4.21
+###### Release Date: 2026-12-14
+
+### ✨ Features
+* **Private data transfer pauses and resumes with the server setting**: when the server turns the private data transfer tier off, the SDK stops the VPN tunnel, and when the server turns it back on, the SDK starts it again without the patient opening the app. Read `OSTPrivateDataTransfer.isPausedBySDK` to tell an SDK pause from a patient who switched the VPN off, and keep the patient's opt-in during a pause. If the tunnel can't be resumed without the patient (for example, another VPN app holds the slot), call `OSTPrivateDataTransfer.resumeDeclined()` so your UI can ask them. `OSTPrivateDataTransferControlling` gains `resumeAfterSDKPause()`, which calls `activate()` by default, so existing hosts need no change.
+
+### 🐛 Bug Fixes & Reliability
+* **No background work in hosts that don't monitor**: an App Clip, an app extension, or a host that sets `avoidBackgroundMonitoring` in `additionalConfigurations` no longer starts background location, background sync or background reporting, and its heartbeat reports background collection as off. Background sync is also no longer requested by a host that never registered its background task handler. Hosts that monitor in the background are unchanged.
+* **Location stops when monitoring is opted out**: the SDK's ambient location session now stops when the patient opts out of background monitoring.
+* **A silent push can repair a device**: a silent push now always refreshes the account's settings, including right after a sync, so a device that missed a setting change is put right without the app being opened.
+* **Background tasks end cleanly**: the background task and the HealthKit wake wait for a walk in progress before they complete, and a background task that runs out of time ends instead of starting again.
+* **Private data transfer keeps walks with the right patient**: walks recorded before a logout or a patient change are never attached to the next patient, and logout removes the VPN extension's stored walks even if this app session never turned the tier on.
+* **Private data transfer is more robust**: the VPN extension keeps collecting through network outages, another VPN taking over, and device clock changes; it waits for the first unlock after a restart before writing; and the SDK asks iOS before treating a quiet extension as stopped.
+* **Clearer upload failures**: a failed upload now reports its real reason (network, server error, rejected request). When the server keeps refusing an account (for example, a deactivated organization), the SDK retries once a day instead of on every pass, and keeps the data so it uploads if the account is restored.
+* Also published as `2.4.21-core`, the HealthKit-free build (zero HealthKit API references, for hosts with no HealthKit feature — App Review guideline 2.5.1). The `-core` package does not include the `OneStepPrivateDataTransfer` product.
+
+---
+
 ## OneStep iOS SDK 2.4.17
 ###### Release Date: 2026-12-07
 
