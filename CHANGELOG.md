@@ -1,3 +1,15 @@
+## OneStep iOS SDK 2.4.22
+###### Release Date: 2026-12-15
+
+### ⚠️ Breaking Changes
+* **Private data transfer is now OneStep VPN**: the `OneStepPrivateDataTransfer` product and module are now `OneStepVPN`. `OSTPrivateDataTransfer`, `OSTPrivateDataTransferControlling` and `OSTPrivateDataTransferProvider` are now `OSTVPN`, `OSTVPNControlling` and `OSTVPNProvider`. Rename the Info.plist key `OneStepPrivateDataTransferAppGroup` to `OneStepVPNAppGroup` in both the app and the packet-tunnel extension; without it, the VPN tier stays off. The VPN profile appears as "OneStep VPN" in Settings. Patients turn the VPN on again once.
+
+### 🐛 Bug Fixes & Reliability
+* **Background walks are recorded while the phone is locked, even in apps that protect their files**: when an app sets `NSFileProtectionComplete` as its default, the SDK's database, log outbox and VPN-extension files are still readable while the phone is locked. Background walks are recorded and uploaded without waiting for an unlock.
+* Also published as `2.4.22-core`, the HealthKit-free build. The `-core` package does not include the `OneStepVPN` product.
+
+---
+
 ## OneStep iOS SDK 2.4.21
 ###### Release Date: 2026-12-14
 
